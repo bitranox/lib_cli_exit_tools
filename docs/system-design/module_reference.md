@@ -210,14 +210,14 @@ Downstream CLIs and automation pipelines need deterministic exit codes, signal h
 
 **Internal References:**
 
-* Clean architecture prompts under `/media/srv-main-softdev/projects/softwarestack/systemprompts`.
+* Architecture rules: the `bitranox:coding-clean-architecture` and `bitranox:coding-python-clean-architecture` skills (bitranox marketplace).
 * README, INSTALL, CONTRIBUTING, DEVELOPMENT guides (updated alongside this documentation).
 
 **External References:**
 
-* Click documentation – <https://click.palletsprojects.com/>
-* Rich documentation – <https://rich.readthedocs.io/>
-* BSD sysexits reference – <https://man.freebsd.org/cgi/man.cgi?sysexits(3)>
+* Click documentation - <https://click.palletsprojects.com/>
+* Rich documentation - <https://rich.readthedocs.io/>
+* BSD sysexits reference - <https://man.freebsd.org/cgi/man.cgi?sysexits(3)>
 
 ---
 

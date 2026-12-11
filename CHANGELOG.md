@@ -4,6 +4,11 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Documentation
+- The system module reference names the `bitranox:coding-clean-architecture` and
+  `bitranox:coding-python-clean-architecture` skills as its architecture rules, in place of a path
+  that existed only on the maintainer's machine.
+
 ## [2.5.0] - 2026-11-16
 
 ### Added
