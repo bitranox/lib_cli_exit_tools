@@ -4,6 +4,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [2.5.1] - 2026-12-28
+
 ### Fixed
 - A command stopped by a signal keeps its exit code (130, 143, 149) when the message about it cannot be
   written because the reader of stderr has gone (`command 2>&1 | head -1`). It ended with 1.

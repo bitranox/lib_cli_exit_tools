@@ -1375,7 +1375,7 @@ wheels = [
 
 [[package]]
 name = "lib-cli-exit-tools"
-version = "2.5.0"
+version = "2.5.1"
 source = { editable = "." }
 dependencies = [
     { name = "rich-click" },
