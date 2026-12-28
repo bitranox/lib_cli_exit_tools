@@ -522,7 +522,9 @@ def _signal_exit_code(exc: BaseException, specs: Sequence[SignalSpec], echo: _Ec
     """Return a signal exit code when ``exc`` matches one of ``specs``."""
     for spec in specs:
         if isinstance(exc, spec.exception):
-            echo(spec.message, err=True)
+            # The reader of stderr, or the terminal, can be gone: the stop keeps its exit code all the same.
+            with suppress(OSError):
+                echo(spec.message, err=True)
             return spec.exit_code
     return None
 

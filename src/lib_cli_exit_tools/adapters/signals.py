@@ -119,13 +119,19 @@ def _choose_specs(specs: Sequence[SignalSpec] | None) -> list[SignalSpec]:
 
 
 def _register_handlers(specs: Sequence[SignalSpec]) -> ExitStack:
-    """Register handlers for each ``SignalSpec`` and capture previous handlers."""
+    """Register handlers for each ``SignalSpec`` and capture previous handlers.
+
+    A signal the caller had set to be ignored stays ignored: a shell starts ``command &`` in a
+    script with ``SIGINT`` ignored, because Ctrl+C is then meant for the script alone.
+    """
 
     stack = ExitStack()
     for spec in specs:
         handler = _make_raise_handler(spec.exception)
         try:
             previous = signal.getsignal(spec.signum)
+            if previous == signal.SIG_IGN:
+                continue
             signal.signal(spec.signum, handler)
         except (AttributeError, OSError, RuntimeError):  # pragma: no cover - platform differences
             continue

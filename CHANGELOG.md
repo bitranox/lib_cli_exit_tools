@@ -4,6 +4,12 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Fixed
+- A command stopped by a signal keeps its exit code (130, 143, 149) when the message about it cannot be
+  written because the reader of stderr has gone (`command 2>&1 | head -1`). It ended with 1.
+- `install_signal_handlers()` leaves a signal alone that the caller had set to be ignored, so Ctrl+C
+  no longer ends a command that a script started in the background.
+
 ### Documentation
 - The system module reference names the `bitranox:coding-clean-architecture` and
   `bitranox:coding-python-clean-architecture` skills as its architecture rules, in place of a path
